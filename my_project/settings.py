@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'ExpeditionsApp',
     'OffresApp',
     'rest_framework',
+    'rest_framework.authtoken',
     'django_filters',
 ]
 
@@ -131,3 +132,11 @@ AUTH_USER_MODEL = 'EntrepriseApp.Utilisateur'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'expeditions:liste'
 LOGOUT_REDIRECT_URL = 'expeditions:liste'
+REST_FRAMEWORK = {
+    # ... filtres et pagination du workshop précédent : à conserver ... 
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ],
+}
