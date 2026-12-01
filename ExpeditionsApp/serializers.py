@@ -7,3 +7,9 @@ class ExpeditionSerializer(serializers.ModelSerializer):
         model = Expedition
         fields = '__all__'
         read_only_fields = ('reference', 'created_at', 'updated_at')
+
+class ExpeditionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Expedition
+        fields = '__all__'
+        read_only_fields = ('reference', 'entreprise', 'created_at', 'updated_at')

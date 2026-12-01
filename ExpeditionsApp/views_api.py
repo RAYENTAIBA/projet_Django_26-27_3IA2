@@ -15,3 +15,6 @@ class ExpeditionViewSet(viewsets.ModelViewSet):
         if self.action in ['update', 'partial_update', 'destroy']:
             return [IsAuthenticated(), IsOwnerEntrepriseOrAdmin()]
         return [IsAuthenticated()]
+    
+    def perform_create(self, serializer):
+        serializer.save(entreprise=self.request.user.entreprise)
