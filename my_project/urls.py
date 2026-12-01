@@ -2,8 +2,13 @@ from django.contrib import admin
 from django.urls import path, include
 from .views import home, homeWithName
 from EntrepriseApp.views import InscriptionView
+from ExpeditionsApp.views_api import ExpeditionViewSet
+from rest_framework.routers import DefaultRouter
+router = DefaultRouter()
+router.register('expeditions', ExpeditionViewSet)
 
 urlpatterns = [
+    path('api/', include (router.urls)),
     path("", home, name='homepage'),
     path('comptes/inscription/', InscriptionView.as_view(), name='inscription'),
     path('comptes/', include('django.contrib.auth.urls')),
